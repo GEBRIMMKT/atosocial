@@ -2,7 +2,7 @@
 
 Site da creche filantrópica **Ato Social** (Santa Luzia, Estrutural, DF): doações por PIX, contato pelo WhatsApp e cadastro de voluntários e empresas parceiras.
 
-**No ar:** https://gebrimmkt.github.io/atosocial/
+**No ar:** https://atosocial.com.br
 
 - Site estático (HTML, CSS e JavaScript), hospedado no GitHub Pages.
 - Formulários gravados numa planilha privada do Google por meio de Google Apps Script ([`formularios/Code.gs`](formularios/Code.gs)). Nenhum dado pessoal fica neste repositório.

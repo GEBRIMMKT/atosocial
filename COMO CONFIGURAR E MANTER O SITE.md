@@ -2,7 +2,7 @@
 
 Guia para quem vai cuidar do site e dos cadastros. Não precisa saber programar: tudo é feito pelo navegador.
 
-- **Site no ar:** https://gebrimmkt.github.io/atosocial/
+- **Site no ar:** https://atosocial.com.br (o endereço provisório https://gebrimmkt.github.io/atosocial/ redireciona para ele)
 - **Código do site:** https://github.com/GEBRIMMKT/atosocial
 - **Custo:** zero. O site fica no GitHub Pages e os cadastros numa planilha do Google, ambos gratuitos. O único custo é o do domínio próprio (anual, no registrador).
 
@@ -128,45 +128,43 @@ Cada alteração fica salva no histórico. Abra o arquivo → **History** → es
 
 ---
 
-## 4. Conectar o domínio próprio
+## 4. Domínio atosocial.com.br (configurado em 30/11/2026)
 
-Quando a responsável enviar o domínio (exemplo: `seudominio.com.br`), faça nesta ordem.
+O domínio já aponta para este site. Esta seção explica como ficou e onde mexer, se um dia precisar.
 
-### a) Verificar o domínio no GitHub (protege contra uso indevido)
+### Onde fica o DNS
 
-1. No GitHub: foto do perfil → **Settings** → **Pages** → **Add a domain**.
-2. Digite o domínio (sem `www`). O GitHub mostra um registro **TXT** para criar.
-3. No painel do domínio (Registro.br, Hostinger, GoDaddy etc.), crie esse TXT, volte ao GitHub e clique em **Verify**.
+- O domínio está no **Registro.br** (vence em 24/09/2028) e usa o **DNS gratuito do próprio Registro.br**, em **modo avançado**.
+- Para ver ou editar: Registro.br → **Painel** → atosocial.com.br → seção **DNS** → **Configurar zona DNS**. A lista tem várias páginas ("1-10 de 22"). Depois de qualquer mudança, clique em **Salvar alterações**. O Registro.br publica a cada 5 minutos.
+- O Registro.br **não aceita registros SRV**. Os quatro SRV da hospedagem antiga (configuração automática de e-mail, agenda e contatos) ficaram de fora. O envio e o recebimento de e-mail não dependem deles.
 
-### b) Apontar o domínio para o site (no painel do domínio)
+### Registros em uso
 
-Apague os registros **A** e **CNAME** antigos de `@` (raiz) e de `www` que apontam para outro site. **Não mexa** nos registros **MX** nem nos TXT de e-mail, senão o e-mail da instituição para de funcionar.
+| Tipo | Nome | Valor | Para quê |
+|---|---|---|---|
+| A (4 registros) | atosocial.com.br | 185.199.108.153 · .109.153 · .110.153 · .111.153 | site (GitHub Pages) |
+| AAAA (4 registros) | atosocial.com.br | 2606:50c0:8000::153 · 8001 · 8002 · 8003 | site (IPv6) |
+| CNAME | www | gebrimmkt.github.io | site com `www` |
+| MX | atosocial.com.br | 10 mail.atosocial.com.br | recebimento de e-mail |
+| A | mail | 50.6.172.165 | servidor de e-mail (hospedagem Virtualiza Brasil) |
+| TXT | atosocial.com.br | `v=spf1 ip4:50.6.172.165 +mx ip4:162.240.151.189 ~all` | autorização de envio (SPF) |
+| TXT | default._domainkey | `v=DKIM1; k=rsa; p=…` (chave do cPanel) | assinatura de e-mail (DKIM) |
+| A | ftp, webmail, cpanel, whm, webdisk, autodiscover, autoconfig, cpcalendars, cpcontacts | 50.6.172.165 | serviços da hospedagem |
 
-| Tipo | Nome | Valor |
-|---|---|---|
-| A | @ | 185.199.108.153 |
-| A | @ | 185.199.109.153 |
-| A | @ | 185.199.110.153 |
-| A | @ | 185.199.111.153 |
-| AAAA (opcional) | @ | 2606:50c0:8000::153 |
-| AAAA (opcional) | @ | 2606:50c0:8001::153 |
-| AAAA (opcional) | @ | 2606:50c0:8002::153 |
-| AAAA (opcional) | @ | 2606:50c0:8003::153 |
-| CNAME | www | gebrimmkt.github.io |
+> **E-mail @atosocial.com.br:** continua na hospedagem antiga (Virtualiza Brasil). Para ler pelo navegador, use **https://webmail.atosocial.com.br**. Em programas de e-mail (Outlook, celular), o servidor de entrada e saída deve ser **mail.atosocial.com.br**, nunca só `atosocial.com.br`, porque esse endereço agora é o site. **Não apague** os registros de e-mail acima.
 
-> No **Registro.br**: Domínio → **DNS** → "Editar zona" (se aparecer "Utilizar DNS do Registro.br", ative antes).
+> **Se a hospedagem antiga for cancelada**, o e-mail @atosocial.com.br para de funcionar. Antes disso, é preciso migrar o e-mail para outro serviço e trocar os registros MX, `mail`, SPF e DKIM.
 
-### c) Informar o domínio no repositório
+### No GitHub
 
-1. Em https://github.com/GEBRIMMKT/atosocial → **Settings** → **Pages** → **Custom domain** → digite `www.seudominio.com.br` → **Save**. O GitHub cria sozinho um arquivo `CNAME` no repositório.
-2. A propagação leva de alguns minutos até 24 a 48 horas. Quando o aviso ficar verde, marque **Enforce HTTPS** (o cadeado).
-3. O endereço sem `www` passa a redirecionar sozinho para o `www`.
+- Repositório → **Settings** → **Pages**: o domínio personalizado é `atosocial.com.br`, com **Enforce HTTPS** ligado. O arquivo `CNAME` do repositório guarda esse endereço. **Não apague esse arquivo.**
+- O `www.atosocial.com.br` e o endereço provisório do GitHub redirecionam sozinhos para `https://atosocial.com.br`.
 
-### d) Depois que o domínio estiver no ar
+### Para voltar ao site antigo (só em emergência)
 
-- Em `index.html`, troque `https://gebrimmkt.github.io/atosocial/` pelo novo endereço nas linhas `og:url` e `og:image`. É a prévia que aparece ao compartilhar o link.
-- Atualize o link da bio do Instagram.
-- O programa dos formulários **não precisa** de mudança.
+O site antigo continua intacto no servidor 50.6.172.165, e o backup está na pasta `BACKUP SITE ANTIGO atosocial.com.br (30-11-2026)`. Para voltar:
+1. Na zona DNS, troque os 4 registros A de `atosocial.com.br` por um único A `50.6.172.165` e apague os AAAA.
+2. Troque o CNAME `www` para `atosocial.com.br`.
 
 ---
 
@@ -175,8 +173,8 @@ Apague os registros **A** e **CNAME** antigos de `@` (raiz) e de `www` que apont
 Hoje o código está na conta GitHub **GEBRIMMKT**. Se a creche criar uma conta própria no GitHub:
 
 1. No repositório: **Settings** → (fim da página) **Transfer ownership** → informe a conta da creche.
-2. O endereço provisório muda para `https://<conta-da-creche>.github.io/atosocial/`. Com domínio próprio, nada muda para o público.
-3. Se o endereço mudar, atualize `og:url` e `og:image` no `index.html` e o `/atosocial/` dentro do `404.html` (se o nome do repositório mudar).
+2. Para o público nada muda, porque o site continua em `atosocial.com.br`. Depois da transferência, confira em **Settings** → **Pages** se o domínio personalizado continua `atosocial.com.br` com **Enforce HTTPS** ligado.
+3. Troque o CNAME `www` na zona DNS do Registro.br para `<conta-da-creche>.github.io`.
 
 ---
 

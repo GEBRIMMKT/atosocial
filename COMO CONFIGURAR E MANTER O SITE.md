@@ -159,6 +159,8 @@ O domínio já aponta para este site. Esta seção explica como ficou e onde mex
 
 - Repositório → **Settings** → **Pages**: o domínio personalizado é `atosocial.com.br`, com **Enforce HTTPS** ligado. O arquivo `CNAME` do repositório guarda esse endereço. **Não apague esse arquivo.**
 - O `www.atosocial.com.br` e o endereço provisório do GitHub redirecionam sozinhos para `https://atosocial.com.br`.
+- O cadeado (certificado HTTPS) é gratuito e o GitHub o renova sozinho. O primeiro certificado foi emitido em 03/12/2026.
+- **Se o navegador mostrar "Não seguro":** em **Settings** → **Pages**, apague o domínio personalizado, clique em **Save**, digite `atosocial.com.br` de novo e salve. Isso faz o GitHub pedir um novo certificado, o que leva alguns minutos. Quando ele sair, marque **Enforce HTTPS**. O GitHub apaga e recria o arquivo `CNAME` sozinho nesse processo, e isso é normal.
 
 ### Para voltar ao site antigo (só em emergência)
 

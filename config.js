@@ -6,7 +6,7 @@
 window.ATO_CONFIG = {
   // URL do Google Apps Script que grava os cadastros na planilha privada.
   // Termina em /exec. Enquanto estiver vazia, os formulários direcionam para o WhatsApp.
-  endpointCadastros: '',
+  endpointCadastros: 'https://script.google.com/macros/s/AKfycbxrdjq7UWRwsKhEFTr-BfPL0qRExUmUW2rnel30v73xVJRRH14crud7ydRYqf7VdNCP/exec',
 
   // WhatsApp da creche (somente números, com 55 + DDD)
   whatsapp: '5561982563316',

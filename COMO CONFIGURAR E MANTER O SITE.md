@@ -4,12 +4,16 @@ Guia para quem vai cuidar do site e dos cadastros. Não precisa saber programar:
 
 - **Site no ar:** https://atosocial.com.br (o endereço provisório https://gebrimmkt.github.io/atosocial/ redireciona para ele)
 - **Código do site:** https://github.com/GEBRIMMKT/atosocial
+- **Planilha de cadastros (privada):** https://docs.google.com/spreadsheets/d/1NpicOcfTHBpgVjhN3KtPgR5ytl92hGsuQh8d7bITAf4/edit (abas "Voluntários" e "Empresas parceiras")
+- **Programa que alimenta a planilha:** projeto "Cadastros do site - Ato Social" no Apps Script (https://script.google.com), publicado como app da web em 03/12/2026.
+
+> **Situação atual (03/12/2026):** formulários **ativos**. A planilha e o programa foram instalados na conta Google de Laila Gebrim (Athenia Studio / Gebrim MKT), por escolha dela. Para a equipe da creche ver e editar, use **Compartilhar** na planilha e convide os e-mails da equipe como **Editor**. Nunca use "Qualquer pessoa com o link". Se no futuro a creche quiser a planilha na própria conta, refaça a seção 1 com a conta da creche e troque o endereço em `config.js`.
 - **Custo:** zero. O site fica no GitHub Pages e os cadastros numa planilha do Google, ambos gratuitos. O único custo é o do domínio próprio (anual, no registrador).
 
 ## Como as partes se conectam
 
 1. A pessoa abre o site (pelo link da bio do Instagram) e preenche o formulário de **voluntário** ou de **empresa parceira**.
-2. O site envia os dados para um pequeno programa do Google (Apps Script) instalado na conta Google da creche.
+2. O site envia os dados para um pequeno programa do Google (Apps Script) instalado numa conta Google (hoje, a de Laila Gebrim).
 3. Esse programa grava uma linha nova numa **planilha privada** do Google Drive. Só quem tem acesso à planilha vê os dados.
 
 O site não guarda nenhum dado. O endereço do programa fica visível no código do site, mas ele **só aceita envios**: não existe nenhum jeito de ler a planilha por ele.
@@ -18,7 +22,7 @@ O site não guarda nenhum dado. O endereço do programa fica visível no código
 
 ## 1. Ativar os formulários (uma vez só, cerca de 10 minutos)
 
-Enquanto esta etapa não for feita, os formulários mostram a mensagem "O cadastro on-line está sendo ativado" e um botão para o WhatsApp. Nada se perde.
+**Já feito em 03/12/2026.** Os passos abaixo servem para reinstalar ou mudar a planilha de conta. Enquanto esta etapa não é feita, os formulários mostram a mensagem "O cadastro on-line está sendo ativado" e um botão para o WhatsApp. Nada se perde.
 
 > **Use a conta Google da creche**, e não uma conta pessoal. A planilha vai ficar no Drive da conta que fizer a instalação, e a responsável pelos dados (LGPD) é a instituição.
 

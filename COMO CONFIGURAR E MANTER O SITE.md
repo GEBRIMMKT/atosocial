@@ -4,16 +4,16 @@ Guia para quem vai cuidar do site e dos cadastros. Não precisa saber programar:
 
 - **Site no ar:** https://atosocial.com.br (o endereço provisório https://gebrimmkt.github.io/atosocial/ redireciona para ele)
 - **Código do site:** https://github.com/GEBRIMMKT/atosocial
-- **Planilha de cadastros (privada):** https://docs.google.com/spreadsheets/d/1NpicOcfTHBpgVjhN3KtPgR5ytl92hGsuQh8d7bITAf4/edit (abas "Voluntários" e "Empresas parceiras")
+- **Planilha de cadastros (privada):** "Cadastros do site · Ato Social", no Google Drive da conta que instalou o programa (abas "Voluntários" e "Empresas parceiras"). O link é enviado só para quem cuida dos cadastros.
 - **Programa que alimenta a planilha:** projeto "Cadastros do site - Ato Social" no Apps Script (https://script.google.com), publicado como app da web em 03/12/2026.
 
-> **Situação atual (03/12/2026):** formulários **ativos**. A planilha e o programa foram instalados na conta Google de Laila Gebrim (Athenia Studio / Gebrim MKT), por escolha dela. Para a equipe da creche ver e editar, use **Compartilhar** na planilha e convide os e-mails da equipe como **Editor**. Nunca use "Qualquer pessoa com o link". Se no futuro a creche quiser a planilha na própria conta, refaça a seção 1 com a conta da creche e troque o endereço em `config.js`.
+> **Situação atual (03/12/2026):** formulários **ativos**. A planilha e o programa foram instalados na conta Google da responsável pelo site (Athenia Studio). Para a equipe da creche ver e editar, use **Compartilhar** na planilha e convide os e-mails da equipe como **Editor**. Nunca use "Qualquer pessoa com o link". Se no futuro a creche quiser a planilha na própria conta, refaça a seção 1 com a conta da creche e troque o endereço em `config.js`.
 - **Custo:** zero. O site fica no GitHub Pages e os cadastros numa planilha do Google, ambos gratuitos. O único custo é o do domínio próprio (anual, no registrador).
 
 ## Como as partes se conectam
 
 1. A pessoa abre o site (pelo link da bio do Instagram) e preenche o formulário de **voluntário** ou de **empresa parceira**.
-2. O site envia os dados para um pequeno programa do Google (Apps Script) instalado numa conta Google (hoje, a de Laila Gebrim).
+2. O site envia os dados para um pequeno programa do Google (Apps Script) instalado numa conta Google (hoje, a da responsável pelo site na Athenia Studio).
 3. Esse programa grava uma linha nova numa **planilha privada** do Google Drive. Só quem tem acesso à planilha vê os dados.
 
 O site não guarda nenhum dado. O endereço do programa fica visível no código do site, mas ele **só aceita envios**: não existe nenhum jeito de ler a planilha por ele.
